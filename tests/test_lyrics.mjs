@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {parseLrc,activeLyric,markNext,asLrc} from '../web/lyrics.js';
+const lines=parseLrc('[offset:100]\n[00:02.00][00:04.20] Texto de prueba\n[00:06.00]');
+assert.deepEqual(lines,[{time:2.1,text:'Texto de prueba'},{time:4.3,text:'Texto de prueba'},{time:6.1,text:''}]);
+assert.equal(activeLyric(lines,2.09),'');
+assert.equal(activeLyric(lines,3),'Texto de prueba');
+assert.equal(activeLyric(lines,6.1),'');
+assert.equal(markNext('Línea A\nLínea B',2.5),'[00:02.50] Línea A\nLínea B');
+assert.deepEqual(parseLrc(asLrc(lines)),lines);
+console.log('Pruebas LRC de frontend correctas.');
